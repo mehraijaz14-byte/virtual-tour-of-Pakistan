@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+    body{
+        background-color: black;
+    }
+    .header{
+        width: 100%;
+        height: 120px;
+        background-color: rgb(26, 25, 24);
+        border: transparent;
+    }
+    .aurora-text {
+     
+      color: #fff;
+      background: linear-gradient(90deg, #00f0ff, #ff00c8, #7a6505);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: auroraGlow 6s ease infinite;
+    }
+
+    @keyframes auroraGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .aurora-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      color: transparent;
+      text-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00c8, 0 0 60px #6d660a;
+      z-index: -1;
+    }
+    .navbar {
+      position: relative;
+      z-index: 3;
+    }
+    .navbar-brand, .nav-link {
+      color: #ffffff !important;
+    }
+    .nav-item{
+      padding: 1px;
+    }
+    .nav-link:hover {
+      color: #8814d4 !important;
+      text-shadow: 0 0 10px #ff00bf;
+    }
+    .about-content {
+            /* Ensure content sits above the background */
+            position: relative;
+            z-index: 2;
+            color: white; /* Default text color for the section */
+        }
+
+        .info-card {
+            background-color: rgba(0, 0, 0, 0.4); /* Semi-transparent black background */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white border */
+            backdrop-filter: blur(2px); /* Glassy/frosted effect */
+            border-radius: 15px; /* Rounded corners */
+            padding: 25px;
+            height: 100%; /* Ensure all cards have the same height */
+            transition: all 0.3s ease;
+            margin-top: 60px;
+        }
+        
+        .info-card:hover {
+            background-color: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .info-card h4 {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #ffffff;
+        }
+
+        .card-link:hover {
+            color: #00bcd4; /* Change color on hover for feedback */
+            border-bottom-color: #00bcd4;
+        }
+    footer {
+    background-color: black;
+    width: 100%;
+    color: white;
+    opacity: 0.6;
+    text-align: center;
+    padding: 20px 0;
+    } 
+    </style>
+    <body>
+        <div class="header">
+            <div class="header-text  p-4">
+                <h1 class="text-left aurora-text" data-text="Aurora Glow" style="color:whitesmoke;  font-style: bold; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; font-size: 35px;">Scenery Chronicle</h1>
+                  <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid">
+                      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation">
+                        <span class="navbar-toggler-icon"></span>
+                      </button>
+                      <div class="collapse navbar-collapse" id="navigation">
+                        <ul class="navbar-nav ms-auto">
+                          <li class="nav-item"><a class="nav-link" href="frontpage.html">Home</a></li>
+                          <li class="nav-item"><a class="nav-link" href="article.html">Articles</a></li>
+                          <li class="nav-item"><a class="nav-link" href="#">Gallery</a></li>
+                          <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </nav>
+             </div>
+        </div>
+        <div>
+        <section class="about-section">
+            <div class="about-background">
+            <div class="container about-content">
+                <div class="row g-4 justify-content-center">
+    
+                    <div class="col-md-4 col-sm-10">
+                        <div class="info-card">
+                            <h4>Welcome</h4>
+                            <p>
+                                Welcome to Scenery Chronicle — a journey through Pakistan’s heritage 
+                                and landscapes. Here, history meets poetry, and every province tells 
+                                its story in colors, words, and wonder.
+                            </p>
+                        </div>
+                    </div>
+    
+                    <div class="col-md-4 col-sm-10">
+                        <div class="info-card">
+                            <h4>Our Values</h4>
+                            <p>
+                                At Scenery Chronicle, we cherish heritage, celebrate diversity, and
+                                inspire pride in Pakistan’s landscapes. Our values are rooted in truth,
+                                creativity, and respect — weaving history and poetry into every story we share.
+                            </p>
+                        </div>
+                    </div>
+    
+                    <div class="col-md-4 col-sm-10">
+                        <div class="info-card">
+                            <h4>What We Do</h4>
+                            <p>
+                                At Scenery Chronicle, we explore Pakistan’s landmarks, landscapes,
+                                and heritage. Through bilingual storytelling, we blend history with
+                                poetry, making culture accessible and inspiring pride in every province.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+       <footer>
+            &copy; 2025 Scenery Chronicle. All rights reserved.
+        </footer>
+    </body>
+    </html> 

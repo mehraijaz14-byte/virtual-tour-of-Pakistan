@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+    body{
+        background-color: black;
+    }
+    .header{
+        width: 100%;
+        height: 120px;
+        background-color: rgb(26, 25, 24);
+        border: transparent;
+    }
+    .aurora-text {
+     
+      color: #fff;
+      background: linear-gradient(90deg, #00f0ff, #ff00c8, #7a6505);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: auroraGlow 6s ease infinite;
+    }
+
+    @keyframes auroraGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .aurora-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      color: transparent;
+      text-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00c8, 0 0 60px #6d660a;
+      z-index: -1;
+    }
+    .navbar {
+      position: relative;
+      z-index: 3;
+    }
+    .navbar-brand, .nav-link {
+      color: #ffffff !important;
+    }
+    .nav-item{
+      padding: 1px;
+    }
+    .nav-link:hover {
+      color: #8814d4 !important;
+      text-shadow: 0 0 10px #ff00bf;
+    }
+    .carousel {
+        margin-left: 15%;
+        margin-right: 15%;
+      }
+      ul.slides {
+        display: block;
+        position: relative;
+        height: 600px;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        list-style: none;
+      }
+      .slides * {
+        user-select: none;
+        -ms-user-select: none;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      ul.slides input {
+        display: none;
+      }
+      .slide-container {
+        display: block;
+      }
+      .slide-image {
+        display: flex; /* CRITICAL: Enables Flexbox layout */
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        opacity: 0;
+        transition: all .7s ease-in-out;
+        margin-top:10px;
+      }
+
+      .slide-image img {
+        width: 75%; /* Image width is 75% */
+        min-width: 75%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .slide-content { /* New container for H3 and P */
+        width: 25%; /* CRITICAL: Updated to 25% (100% - 75%) */
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8); /* Dark background for readability */
+        color: white;
+        padding: 20px;
+        box-sizing: border-box; /* Includes padding in the 25% width */
+        overflow-y: auto; /* Allows scrolling if text is too long */
+        display: flex; /* Use flexbox to organize text vertically */
+        flex-direction: column;
+        justify-content: center; /* Center content vertically inside the text box */
+      }
+
+      .slide-content h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        font-size: 24px;
+      }
+
+      .slide-content p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 0;
+      }
+      .carousel-controls {
+        position: absolute;
+        top: 0;
+        left: 0;
+        /* CRITICAL CHANGE: Constrain width to 75% (the image area) */
+        width: 75%; 
+        right: auto; /* Overrides default right: 0 */
+        z-index: 999;
+        font-size: 100px;
+        line-height: 600px;
+        color: rgb(22, 5, 5);
+      }
+      .carousel-controls label {
+        display: none;
+        position: absolute;
+        padding: 0 20px;
+        opacity: 0;
+        transition: opacity .2s;
+        cursor: pointer;
+      }
+      .slide-image:hover + .carousel-controls label{
+        opacity: 0.5;
+      }
+
+      .carousel-controls label:hover {
+        opacity: 1;
+      }
+
+      .carousel-controls .prev-slide {
+        width: 49%;
+        text-align: left;
+        left: 0;
+      }
+      .carousel-controls .next-slide {
+        width: 49%;
+        text-align: right;
+        right: 0;
+      }
+      .carousel-dots {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 20px;
+        z-index: 9999;
+        text-align: center;
+      }
+      .carousel-dots .carousel-dot {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: rgb(27, 5, 5);
+        opacity: 0.5;
+        margin: 10px;
+      }
+      input:checked + .slide-container .slide-image {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 1s ease-in-out;
+      }
+
+      input:checked + .slide-container .carousel-controls label {
+        display: block;
+      }
+      input#img-1:checked ~ .carousel-dots label#img-dot-1,
+      input#img-2:checked ~ .carousel-dots label#img-dot-2,
+      input#img-3:checked ~ .carousel-dots label#img-dot-3,
+      input#img-4:checked ~ .carousel-dots label#img-dot-4,
+      input#img-5:checked ~ .carousel-dots label#img-dot-5,
+      input#img-6:checked ~ .carousel-dots label#img-dot-6,
+      input#img-7:checked ~ .carousel-dots label#img-dot-7
+      {
+        opacity: 1;
+      }
+
+      input:checked + .slide-container .nav label { display: block; }
+      .footer {
+        width: 100%;
+        background-color: rgb(26, 25, 24); /* Matches the header background */
+        color: #ddd; /* Light gray text */
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 50px; /* Add some space above the footer */
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        font-size: 14px;
+      }
+
+      .footer p {
+        margin: 0;
+      }
+    </style>
+    <body>
+    <div class="header">
+        <div class="header-text  p-4">
+            <h1 class="text-left aurora-text" data-text="Aurora Glow" style="color:whitesmoke;  font-style: bold; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; font-size: 35px;">Balochistan Landmarks</h1>
+              <nav class="navbar navbar-expand-lg">
+                <div class="container-fluid">
+                  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="navigation">
+                    <ul class="navbar-nav ms-auto">
+                      <li class="nav-item"><a class="nav-link" href="frontpage.html">Home</a></li>
+                      <li class="nav-item"><a class="nav-link" href="article.html">Articles</a></li>
+                      <li class="nav-item"><a class="nav-link" href="#">Gallery</a></li>
+                      <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+         </div>
+    </div>
+    <div>
+      <div class="carousel">
+        <ul class="slides">
+          <input type="radio" name="radio-buttons" id="img-1" checked />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="hingol.jpg">
+              <div class="slide-content"> <h3>Hingol National park</h3>
+                <p>
+                    Pakistan’s largest national park, known for unique
+                    rock formations like the “Princess of Hope,” diverse
+                    wildlife, and the sacred Hinglaj Mata Temple
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-2" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-7" class="prev-slide">
+                <span>‹</span>
+              </label> 
+            </div>
+          </li>
+          <input type="radio" name="radio-buttons" id="img-2" />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="gondrani cave.jpg">
+              <div class="slide-content"> 
+                <h3>Gondrani Cave</h3>
+                <p>
+                    Gondrani Caves, also known as Shehr-e-Roghan or the Cave
+                    City of Lasbela, are an ancient archaeological site near
+                    Bela in Balochistan, Pakistan, famous for its mysterious
+                    man-made cave dwellings carved into the mountains.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-3" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-1" class="prev-slide">
+                <span>‹</span>
+              </label> 
+            </div>
+          </li>
+          <input type="radio" name="radio-buttons" id="img-3" />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="pirghaib.jpg">
+              <div class="slide-content"> 
+                <h3>Pir Ghaib Waterfall</h3>
+                <p>
+                    Pir Ghaib Waterfall is situated in the Bolan Valley,
+                    70 kilometres from Quetta, in Balochistan, Pakistan.
+                    The waterfall cascades down rocky mountainside, making
+                    its way through many streams and ponds among the shady
+                    palm trees.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-4" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-2" class="prev-slide">
+                <span>‹</span>
+              </label>  
+            </div>
+          </li>
+          <input type="radio" name="radio-buttons" id="img-4" />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="molachotok.jpg">
+              <div class="slide-content"> 
+                <h3>Moola Chotok</h3>
+                <p>
+                    Moola Chotok is a hidden ravine located in the
+                    middle of the Khuzdar District in the southern
+                    province of Balochistan, Pakistan. It is situated
+                    approximately 105 kilometres north-east of Khuzdar
+                    at an elevation of 1,237 metres
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-5" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-3" class="prev-slide">
+                <span>‹</span>
+              </label>
+            </div>
+          </li>
+          <input type="radio" name="radio-buttons" id="img-5" />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="kundmalir.jpg">
+              <div class="slide-content"> 
+                <h3>Kund Malir Beach</h3>
+                <p>
+                    Kund Malir Beach in Balochistan is a pristine
+                    coastal gem where golden sands meet turquoise
+                    waters, framed by rugged mountains and desert
+                    landscapes along the Makran Coastal Highway.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-6" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-4" class="prev-slide">
+                <span>‹</span>
+              </label> 
+            </div>
+          </li>
+          <input type="radio" name="radio-buttons" id="img-6" />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="quaidresi.jpg">
+              <div class="slide-content"> 
+                <h3>Quaid-e-Azam Residency</h3>
+                <p>
+                    A national monument where Muhammad Ali Jinnah spent
+                    his last days; it’s one of the most iconic heritage
+                    sites in Pakistan.
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-7" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-5" class="prev-slide">
+                <span>‹</span>
+              </label>  
+            </div>
+          </li>
+          <input type="radio" name="radio-buttons" id="img-7" />
+          <li class="slide-container">
+            <div class="slide-image">
+              <img src="gawadar.jpg">
+              <div class="slide-content"> 
+                <h3>Gawadar Port</h3>
+                <p>
+                    Gwadar Port in Balochistan is a deep-sea,
+                    warm-water port on the Arabian Sea that
+                    serves as a strategic gateway to the Persian
+                    Gulf and a cornerstone of Pakistan’s economic future.
+                    Located in Gwadar city, about 533 km from Karachi
+                    and 120 km from the Iranian border, the port lies
+                    just outside the Strait of Hormuz, one of the world’s
+                    busiest oil shipping routes   
+                </p>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <label for="img-1" class="next-slide">
+                <span>›</span>
+              </label>
+              <label for="img-6" class="prev-slide">
+                <span>‹</span>
+              </label>
+            </div>
+          </li>
+          <div class="carousel-dots">
+            <label for="img-1" class="carousel-dot" id="img-dot-1"></label>
+            <label for="img-2" class="carousel-dot" id="img-dot-2"></label>
+            <label for="img-3" class="carousel-dot" id="img-dot-3"></label>
+            <label for="img-4" class="carousel-dot" id="img-dot-4"></label>
+            <label for="img-5" class="carousel-dot" id="img-dot-5"></label>
+            <label for="img-6" class="carousel-dot" id="img-dot-6"></label>
+            <label for="img-7" class="carousel-dot" id="img-dot-7"></label>
+          </div>
+        </ul>
+      </div>
+    </div>
+    <footer class="footer">
+      <p>&copy; 2025 Balochistan Landmarks Carousel. All rights reserved.</p>
+      <p>Built with HTML & CSS. A tribute to the heritage of Sindh.</p>
+    </footer>
+  </body>
+</html>
